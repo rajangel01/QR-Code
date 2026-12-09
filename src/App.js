@@ -1,10 +1,10 @@
-
 import React from "react";
 
 const presenters = [
   {
     name: "Raj Kumar",
-    imglink:"",
+    imglink:
+      "https://res.cloudinary.com/drpeeigze/image/upload/v1790162322/raj_2_mli4yy.jpg",
     role: "MCA Student | AI & Software Developer",
     education: "Master of Computer Applications (MCA)",
     skills: ["MERN Stack", "Python", "AI/ML", "Generative AI", "RAG"],
@@ -16,7 +16,8 @@ const presenters = [
   },
   {
     name: "Brijesh Mourya",
-    imglink:"",
+    imglink:
+      "https://res.cloudinary.com/drpeeigze/image/upload/v1790163489/brijesh_mooeqz.jpg",
     role: "MCA Student | AI & Software Developer",
     education: "Master of Computer Applications (MCA)",
     skills: ["MERN Stack", "Python", "AI/ML", "Generative AI", "RAG"],
@@ -214,11 +215,13 @@ export default function App() {
 
       <header className="hero">
         <div className="tag">MEET THE PRESENTERS</div>
-        <h1>Two Minds. <span>One Vision.</span></h1>
+        <h1>
+          Two Minds. <span>One Vision.</span>
+        </h1>
         <p>
-          Welcome! We are two passionate technology enthusiasts
-          coming together to share our knowledge, ideas and
-          perspectives through this presentation.
+          Welcome! We are two passionate technology enthusiasts coming together
+          to share our knowledge, ideas and perspectives through this
+          presentation.
         </p>
       </header>
 
@@ -232,7 +235,18 @@ export default function App() {
           {presenters.map((person, index) => (
             <div className="card" key={index}>
               <div className="avatar">
-                {person.name.charAt(0).toUpperCase()}
+                {/* <img src={person.imglink} alt="Image Description" width="500"/> */}
+                <img
+                  src={person.imglink}
+                  alt="Profile"
+                  style={{
+                    width: "70px",
+                    height: "70px",
+                    borderRadius: "50%",
+                    objectFit: "cover",
+                  }}
+                ></img>
+                {/* {person.name.charAt(0).toUpperCase()} */}
               </div>
 
               <h3>{person.name}</h3>
@@ -252,7 +266,9 @@ export default function App() {
                 <h4>Technical Skills</h4>
                 <div className="skills">
                   {person.skills.map((skill, i) => (
-                    <span className="skill" key={i}>{skill}</span>
+                    <span className="skill" key={i}>
+                      {skill}
+                    </span>
                   ))}
                 </div>
               </div>
@@ -261,8 +277,12 @@ export default function App() {
                 <h4>Connect With Me</h4>
                 <div className="links">
                   <a href={`mailto:${person.email}`}>Email ↗</a>
-                  <a href={person.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-                  <a href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+                  <a href={person.github} target="_blank" rel="noreferrer">
+                    GitHub ↗
+                  </a>
+                  <a href={person.linkedin} target="_blank" rel="noreferrer">
+                    LinkedIn ↗
+                  </a>
                 </div>
               </div>
             </div>
@@ -273,14 +293,13 @@ export default function App() {
       <section className="team">
         <h2>Thank You for Visiting!</h2>
         <p>
-          We appreciate your time and interest.<br />
+          We appreciate your time and interest.
+          <br />
           Let's learn, innovate and grow together.
         </p>
       </section>
 
-      <footer>
-        © {new Date().getFullYear()} | Presented with Passion ❤️
-      </footer>
+      <footer>© {new Date().getFullYear()} | Presented with Passion ❤️</footer>
     </div>
   );
 }
